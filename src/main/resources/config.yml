@@ -1,0 +1,33 @@
+enabled: true
+
+alerts:
+  permission: maceac.alert
+  message: '&c&l[MaceAC] &f%player% &7flagged &c%reason% &7| reportedFall: &e%reported_fall% &7| trackedFall: &e%tracked_fall% &7| eventDamage: &e%event_damage% &7 | expectedMax: &e%expected_damage%'
+
+checks:
+  cancel-illegal-hit: true
+  reset-fall-distance-on-cancel: true
+
+  # Extra leniency to avoid false positives from packet timing.
+  fall-distance-tolerance: 1.35
+
+  # Extra leniency for damage  cooldown edge cases.
+  damage-tolerance: 1.75
+
+  # Ignore hits from very tiny falls.
+  minimum-smash-fall-distance: 1.5
+
+  # Ignore players shortly after teleports, elytra, vehicles, etc.
+  recent-teleport-grace-ms: 2000
+  recent-vehicle-grace-ms: 1500
+  recent-glide-grace-ms: 1500
+  recent-riptide-grace-ms: 1500
+
+  # If tracked vertical movement is too old, avoid flagging.
+  max-tracking-age-ms: 4000
+
+  # Hard stop for absurd damage.
+  hard-cap-damage: 250.0
+  minimum-cooldown-for-smash: 0.9
+  smash-damage-buffer: 1.0
+

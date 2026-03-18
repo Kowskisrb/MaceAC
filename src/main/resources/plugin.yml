@@ -1,0 +1,18 @@
+name: MaceAC
+version: '${version}'
+main: xyz.kowski.maceac.MaceACPlugin
+api-version: '1.21'
+authors: [Kowski]
+description: Mace Anticheat
+commands:
+  maceac:
+    description: Reload MaceAC or toggle alerts.
+    usage: /maceac <reload|alerts>
+    permission: maceac.command
+permissions:
+  maceac.command:
+    default: op
+  maceac.alert:
+    default: op
+  maceac.bypass:
+    default: false
